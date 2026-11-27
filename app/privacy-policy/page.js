@@ -1,5 +1,4 @@
 import Eyebrow from "@/components/Eyebrow";
-import RichText from "@/components/RichText";
 import { getPrivacyContent } from "@/lib/privacy-content";
 
 export const dynamic = "force-static";
@@ -16,7 +15,7 @@ export async function generateMetadata() {
 }
 
 export default async function PrivacyPolicyPage() {
-  const { hero, effectiveDate, intro, sections } = await getPrivacyContent();
+  const { hero, effectiveDate, intro, policy } = await getPrivacyContent();
 
   return (
     <div className="bg-white">
@@ -34,19 +33,10 @@ export default async function PrivacyPolicyPage() {
           <p className="mt-8 text-basilica-marbleBlack/80 leading-relaxed">{intro}</p>
         )}
 
-        <div className="mt-8 flex flex-col gap-8">
-          {sections.map((section, i) => (
-            <div key={i}>
-              <h2 className="font-display text-lg font-bold text-basilica-marbleBlack">
-                {i + 1}. {section.title}
-              </h2>
-              <RichText
-                text={section.body}
-                className="mt-2 text-sm text-basilica-marbleBlack/70 leading-relaxed flex flex-col gap-3"
-              />
-            </div>
-          ))}
-        </div>
+        <div
+          className="mt-8 prose-content text-basilica-marbleBlack/90"
+          dangerouslySetInnerHTML={{ __html: policy }}
+        />
       </section>
     </div>
   );

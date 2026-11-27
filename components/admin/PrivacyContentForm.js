@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Checkbox, Field, Repeater, Section, setPath } from "./FormFields";
+import RichTextEditor from "./RichTextEditor";
+
+function isContentEmpty(html) {
+  return !String(html || "").replace(/<[^>]*>/g, "").trim();
+}
 
 export default function PrivacyContentForm({ initialContent }) {
   const router = useRouter();
@@ -16,8 +21,14 @@ export default function PrivacyContentForm({ initialContent }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setSaving(true);
     setMessage("");
+
+    if (isContentEmpty(content.policy)) {
+      setMessage("Policy content can't be empty.");
+      return;
+    }
+
+    setSaving(true);
 
     try {
       const res = await fetch("/api/admin/privacy", {
@@ -95,21 +106,26 @@ export default function PrivacyContentForm({ initialContent }) {
         />
       </Section>
 
-      <Section
-        title="Policy Sections"
-        description="Each item becomes a numbered section. In the Body field: leave a blank line between paragraphs, use **text** for bold, and start consecutive lines with '- ' to make a bullet list."
-        defaultOpen
-      >
-        <Repeater
-          items={content.sections}
-          onChange={(v) => update(["sections"], v)}
-          fields={[
-            { key: "title", label: "Section Title" },
-            { key: "body", label: "Body", textarea: true },
-          ]}
-          addLabel="+ Add Section"
+      {/* Not wrapped in <Section>: Section (FormFields.js) renders a
+          <details> with overflow-hidden for its collapse animation, and an
+          overflow-hidden ancestor silently breaks position: sticky on
+          anything inside it -- which is exactly why the toolbar wouldn't
+          stick here even though it's the same RichTextEditor the (non-
+          collapsible) Blog form uses successfully. Plain always-open block
+          instead, styled to match the Section cards around it. */}
+      <div className="rounded-2xl border border-basilica-marbleDark/15 bg-white px-5 py-5 flex flex-col gap-4">
+        <div>
+          <h2 className="font-display text-base font-bold text-basilica-marbleBlack">Policy</h2>
+          <p className="mt-0.5 text-xs text-basilica-marbleBlack/50">
+            The full body of the policy — use headings to break it into sections, same editor as blog posts.
+          </p>
+        </div>
+        <RichTextEditor
+          value={content.policy}
+          onChange={(html) => update(["policy"], html)}
+          uploadType="privacy"
         />
-      </Section>
+      </div>
     </form>
   );
 }

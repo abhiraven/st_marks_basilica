@@ -17,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function AboutPage() {
-  const { hero, images, sections } = await getAboutContent();
+  const { hero, images, story } = await getAboutContent();
 
   return (
     <div className="bg-white">
@@ -40,14 +40,10 @@ export default async function AboutPage() {
         ))}
       </div>
 
-      <div className="mt-10 max-w-4xl flex flex-col gap-8">
-        {sections.map((section, i) => (
-          <div key={i}>
-            <h3 className="font-display text-xl font-bold text-basilica-marbleBlack">{section.title}</h3>
-            <p className="mt-2 text-basilica-marbleBlack/70 leading-relaxed">{section.body}</p>
-          </div>
-        ))}
-      </div>
+      <div
+        className="mt-10 max-w-4xl prose-content text-basilica-marbleBlack/90"
+        dangerouslySetInnerHTML={{ __html: story }}
+      />
     </section>
     </div>
   );

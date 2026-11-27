@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Checkbox, Field, Repeater, Section, setPath } from "./FormFields";
+import RichTextEditor from "./RichTextEditor";
+
+function isContentEmpty(html) {
+  return !String(html || "").replace(/<[^>]*>/g, "").trim();
+}
 
 export default function AboutContentForm({ initialContent }) {
   const router = useRouter();
@@ -16,8 +21,14 @@ export default function AboutContentForm({ initialContent }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setSaving(true);
     setMessage("");
+
+    if (isContentEmpty(content.story)) {
+      setMessage("Story content can't be empty.");
+      return;
+    }
+
+    setSaving(true);
 
     try {
       const res = await fetch("/api/admin/about", {
@@ -95,17 +106,26 @@ export default function AboutContentForm({ initialContent }) {
         />
       </Section>
 
-      <Section title="Sections" description="The written sections below the photos" defaultOpen>
-        <Repeater
-          items={content.sections}
-          onChange={(v) => update(["sections"], v)}
-          fields={[
-            { key: "title", label: "Section Title" },
-            { key: "body", label: "Body", textarea: true },
-          ]}
-          addLabel="+ Add Section"
+      {/* Not wrapped in <Section>: Section (FormFields.js) renders a
+          <details> with overflow-hidden for its collapse animation, and an
+          overflow-hidden ancestor silently breaks position: sticky on
+          anything inside it -- which is why the toolbar wouldn't stick if
+          this were nested the same way the old "Sections" repeater was.
+          Plain always-open block instead, styled to match the Section
+          cards around it. */}
+      <div className="rounded-2xl border border-basilica-marbleDark/15 bg-white px-5 py-5 flex flex-col gap-4">
+        <div>
+          <h2 className="font-display text-base font-bold text-basilica-marbleBlack">Story</h2>
+          <p className="mt-0.5 text-xs text-basilica-marbleBlack/50">
+            The written story on the About page — use headings to break it into sections, same editor as blog posts.
+          </p>
+        </div>
+        <RichTextEditor
+          value={content.story}
+          onChange={(html) => update(["story"], html)}
+          uploadType="about"
         />
-      </Section>
+      </div>
     </form>
   );
 }
