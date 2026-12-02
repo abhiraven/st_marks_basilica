@@ -1,0 +1,335 @@
+{
+  "seo": {
+    "title": "St. Mark’s Basilica Tickets 2026 | Skip the Line & Book Now",
+    "description": "Book St. Mark’s Basilica tickets online and skip the long ticket lines. Choose your preferred entry time and explore Venice’s iconic basilica.",
+    "noIndex": false
+  },
+  "tours": [
+    {
+      "id": "general-admission",
+      "title": "St Mark's Basilica Fast-track Tickets & Tours",
+      "image": "https://35cn194eelfl4oma.public.blob.vercel-storage.com/tours/1787073618257-x1bw17-x1ccIA9UlnbHB4X1yXoJd6o45yRgPy.png",
+      "features": [
+        "Skip-the-line entry to St. Mark’s Basilica with all options",
+        "Multilingual audio guide for St. Mark’s Basilica with all options",
+        "Admission to the Salute Sacristy, Pinacoteca Manfrediniana and Torcello Cathedral",
+        "St. Mark’s Basilica Museum access if option selected"
+      ],
+      "rating": "4.2",
+      "reviews": "1540",
+      "price": "€18",
+      "badge": "",
+      "url": "https://www.getyourguide.com/venice-l35/venice-st-mark-s-basilica-skip-the-line-ticket-audio-app-t395051/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-stmarksbasilica",
+      "imageAlt": "St. Mark’s Basilica in Venice featuring its ornate façade, golden mosaics, arches and domes overlooking St. Mark’s Square."
+    },
+    {
+      "id": "guided-tour",
+      "title": "Doge’s Palace & St Mark’s Basilica Tickets & Tour",
+      "image": "https://35cn194eelfl4oma.public.blob.vercel-storage.com/tours/1787073928408-yk2c2o-1FXmI6m8obCBNqZKvPeBfr0IzxsVlF.png",
+      "features": [
+        "Skip-the-line entry to both attractions",
+        "Guided Tour of St Mark’s Basilica",
+        "Guided Tour of Doge’s Palace",
+        "Audio system to hear the guide clearly"
+      ],
+      "rating": "4.4",
+      "reviews": "3230",
+      "price": "€42",
+      "badge": "🏆 Award-Winning Tour - 2026",
+      "url": "https://www.getyourguide.com/venice-l35/doge-s-palace-st-mark-s-basilica-tickets-tour-options-t642149/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-stmarksbasilica",
+      "imageAlt": "Doge’s Palace and St. Mark’s Basilica in Venice overlooking St. Mark’s Square."
+    },
+    {
+      "id": "basilica-doges-palace-combo",
+      "title": "Doge's Palace, New Prisons & St. Mark's Basilica Guided Tour",
+      "image": "https://35cn194eelfl4oma.public.blob.vercel-storage.com/tours/1787074124156-m84hby-awuEany0YHhgEQ37CCBeEFDXe90cZK.png",
+      "features": [
+        "Skip the lines at Doge's Palace and St Mark's Basilica",
+        "Enjoy a guided tour of both iconic landmarks with a local expert",
+        "Access the Bridge of Sighs, Doge's Apartments and Great Council Chamber",
+        "Audio System for Hearing the Guide Clearly"
+      ],
+      "rating": "4.7",
+      "reviews": "980",
+      "price": "€89",
+      "badge": "",
+      "url": "https://www.getyourguide.com/venice-l35/doge-s-palace-new-prisons-st-mark-s-basilica-guided-tour-t988229/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-stmarksbasilica",
+      "imageAlt": "Doge’s Palace, New Prisons and St. Mark’s Basilica in Venice near the Bridge of Sighs."
+    }
+  ],
+  "hero": {
+    "badgeText": "SKIP-THE-LINE TICKETS",
+    "subBadgeTitle": "VENICE",
+    "subBadgeSubtitle": "UNESCO World Heritage City",
+    "title": "St Mark's Basilica Tickets\n& Guided Tour, 2026",
+    "subtitle": "Step inside the gold Byzantine mosaics of St Mark's Basilica on Venice's most famous square. Skip the line, lock in a timed entry, or add a guided tour — book your St Mark's Basilica tickets online before you land in Venice.",
+    "features": [
+      {
+        "icon": "support",
+        "title": "Guides Who Know Their Byzantine History",
+        "body": "Licensed local guides, in multiple languages"
+      },
+      {
+        "icon": "instant",
+        "title": "Save Time With Timed Entry",
+        "body": "Pre-book your St. Mark’s Basilica entry and avoid the regular ticket queue."
+      },
+      {
+        "icon": "phone",
+        "title": "Ticket on Your Phone",
+        "body": "Mobile voucher works at the door, nothing to print"
+      },
+      {
+        "icon": "compare",
+        "title": "Dress Code, Sorted",
+        "body": "We tell you exactly what to wear before you go"
+      }
+    ],
+    "primaryCtaText": "Book St Mark's Basilica Tour →",
+    "secondaryCtaText": "Check Ticket Prices",
+    "ratingValue": "4.8/5",
+    "ratingText": "Rated by over 6,500 travelers",
+    "priceBadgeLabel": "FROM",
+    "priceBadgeValue": "€18",
+    "priceBadgeUnit": "PER PERSON",
+    "backgroundImage": "https://images.unsplash.com/photo-1766015966407-ef4b46c9e82d?w=1600&q=70&auto=format&fit=crop",
+    "collageMainImage": "https://images.unsplash.com/photo-1784121188112-fd475e40b74f?w=1200&q=75&auto=format&fit=crop",
+    "collageMainImageAlt": "Gold Byzantine mosaic ceiling inside St Mark's Basilica",
+    "collageImages": [
+      "https://images.unsplash.com/photo-1613808001261-8f302f8aabf6?w=700&q=75&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1767725185052-48ad415330b5?w=700&q=75&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1551278744-ff43597bf4c2?w=700&q=75&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1667135318467-002e96365857?w=700&q=75&auto=format&fit=crop"
+    ],
+    "collageImagesAlt": [
+      "Crowds and pigeons in Piazza San Marco, Venice",
+      "Gold mosaic facade detail of St Mark's Basilica",
+      "Piazza San Marco with the Doge's Palace",
+      "St Mark's Campanile bell tower above the square"
+    ]
+  },
+  "trustBar": {
+    "items": [
+      {
+        "icon": "shield",
+        "title": "Encrypted Checkout",
+        "body": "Your payment details stay protected"
+      },
+      {
+        "icon": "clock",
+        "title": "Cancel Free, Up to 24h",
+        "body": "Plans change — get a full refund with notice"
+      },
+      {
+        "icon": "support",
+        "title": "Real Support, Real Fast",
+        "body": "Questions answered by an actual human"
+      },
+      {
+        "icon": "landmark",
+        "title": "Expert Local Guides",
+        "body": "Local Venetian storytellers, not a scripted tour rep"
+      }
+    ]
+  },
+  "toursSection": {
+    "eyebrow": "TICKET OPTIONS",
+    "title": "Pick the St Mark's Basilica Ticket That Fits Your Trip",
+    "subtitle": "A skip-the-line entry ticket if you just want to see it. A St Mark's Basilica guided tour if you want to understand what you're looking at. A combo ticket if the Doge's Palace is on your list too."
+  },
+  "combosSection": {
+    "eyebrow": "SAVE MORE",
+    "title": "Bundle St Mark's Basilica With Venice's Other Icons",
+    "items": [
+      {
+        "title": "St Mark's Basilica & Campanile Ticket & Tour Options",
+        "image": "https://images.unsplash.com/photo-1551278744-ff43597bf4c2?w=500&q=75&auto=format&fit=crop",
+        "description": "Skip the lines at St. Mark’s Basilica with host assistance and an audio guide. Upgrade for Campanile access and panoramic Venice views, or combine your visit with Doge’s Palace to explore its magnificent halls.",
+        "url": "https://www.getyourguide.com/venice-l35/venice-st-mark-s-basilica-with-audio-and-campanile-options-t776596/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-stmarksbasilica"
+      },
+      {
+        "title": "St Mark's Basilica Tour with Terrace and Bell Tower",
+        "image": "https://35cn194eelfl4oma.public.blob.vercel-storage.com/tours/1787075153428-g5nyja-uqy9iXCPKrrFXhIB8UZ5Ai0W0FZjzd.png",
+        "description": "Discover St. Mark’s Basilica on a guided tour through its spectacular golden mosaics and soaring architecture. Choose Terrace access for the Loggia dei Cavalli and elevated views.",
+        "url": "https://www.getyourguide.com/venice-l35/priority-access-st-mark-s-basilica-tour-with-terrace-access-t617827/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-stmarksbasilica",
+        "imageAlt": "St. Mark’s Basilica terrace and Bell Tower in Venice with panoramic views across St. Mark’s Square and the Venetian Lagoon."
+      },
+      {
+        "title": "St Mark's Basilica Tour with Priority Entrance + Gondola",
+        "image": "https://35cn194eelfl4oma.public.blob.vercel-storage.com/tours/1787074916393-2l612r-4Gm7Ni8mchThb9ojkeIXEfTWtAskXG.png",
+        "description": "Explore St. Mark’s Basilica, Venice’s most iconic church, and admire its breathtaking architecture and golden mosaics. Complete your Venetian experience by adding a traditional gondola ride.",
+        "url": "https://www.getyourguide.com/venice-l35/venice-st-mark-s-sq-basilica-priority-small-group-tour-t391502/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-stmarksbasilica",
+        "imageAlt": "St. Mark’s Basilica in Venice with a traditional gondola ride on the canal in front of the historic landmark."
+      }
+    ]
+  },
+  "ticketPrices": {
+    "eyebrow": "TICKET PRICES",
+    "title": "St Mark's Basilica Ticket Price 2026: What You'll Actually Pay",
+    "items": [
+      {
+        "icon": "ticket",
+        "title": "Basilica Entry Ticket",
+        "body": "From €10\n\nExplore the main interior of St. Mark’s Basilica, including its famous golden mosaics, domes and marble decoration.",
+        "anchorId": ""
+      },
+      {
+        "icon": "support",
+        "title": "Basilica + Pala d’Oro",
+        "body": "From €20\n\nVisit the Basilica and see the magnificent Pala d’Oro, the jewel-covered golden altarpiece behind the high altar.",
+        "anchorId": ""
+      },
+      {
+        "icon": "star",
+        "title": "Basilica + Museum & Loggia",
+        "body": "From €20\n\nExplore the Basilica, visit the Museum and Horses of St. Mark, then enjoy elevated views over St. Mark’s Square from the Loggia dei Cavalli.",
+        "anchorId": "pala-doro-treasury"
+      },
+      {
+        "icon": "landmark",
+        "title": "Complete Basilica Access",
+        "body": "From €30\n\nGet the most complete visit with access to the Basilica, Pala d’Oro, Museum and Loggia dei Cavalli.",
+        "anchorId": ""
+      }
+    ]
+  },
+  "benefits": {
+    "eyebrow": "WHY BOOK ONLINE",
+    "title": "Why Not Just Queue at the Door?",
+    "backgroundImage": "https://images.unsplash.com/photo-1613808001261-8f302f8aabf6?w=1400&q=75&auto=format&fit=crop",
+    "items": [
+      {
+        "icon": "instant",
+        "title": "Spend Less Time Queuing",
+        "body": "Pre-book your timed entry to St. Mark’s Basilica and avoid waiting in the regular ticket line, giving you more time to explore Venice."
+      },
+      {
+        "icon": "ticket",
+        "title": "Secure Your Entry Time in Advance",
+        "body": "Book ahead to secure a timed entry and plan your visit to St. Mark’s Basilica around the rest of your Venice itinerary."
+      },
+      {
+        "icon": "price",
+        "title": "Compare Before You Pay",
+        "body": "Compare St Mark's Basilica guided tours and combo tickets side by side, so you know exactly what the extra euros get you before you commit."
+      }
+    ]
+  },
+  "highlights": {
+    "eyebrow": "2026 UPDATE",
+    "title": "What's New for St Mark's Basilica Tickets in 2026",
+    "items": [
+      {
+        "icon": "mail",
+        "title": "Confirmation Lands Instantly",
+        "body": "Your voucher and QR code hit your inbox the moment you book — no waiting around."
+      },
+      {
+        "icon": "instant",
+        "title": "Timed Entry Reservations",
+        "body": "During peak season, the Basilica requires a reserved entry window — booking ahead means you already have one."
+      },
+      {
+        "icon": "clock",
+        "title": "Last-Minute Slots Do Open Up",
+        "body": "Sold out for your date? It's worth checking again closer to your visit — cancellations free up spots."
+      },
+      {
+        "icon": "refund",
+        "title": "Free Cancellation on Most Tours",
+        "body": "Plans change. Most guided tours can be cancelled up to 24 hours out for a full refund."
+      }
+    ],
+    "footnote": "*Cancellation terms vary slightly by booking partner — checkout will show the exact policy before you pay."
+  },
+  "bestTime": {
+    "eyebrow": "PLAN YOUR VISIT",
+    "title": "When's the Best Time to Visit St Mark's Basilica?",
+    "body": "Morning is generally the best time to visit St. Mark’s Basilica if you want to explore St. Mark’s Square before the busiest part of the day.\n\nCrowds tend to build as the day progresses, particularly during Venice's peak travel season. Opening arrangements can also differ on Sundays and religious holidays because St. Mark’s remains an active place of worship.\n\nIf you have a fixed Venice itinerary, booking a timed entry in advance makes it easier to coordinate the Basilica with Doge’s Palace, the Bell Tower and other nearby attractions."
+  },
+  "hours": {
+    "title": "St Mark's Basilica Opening Hours 2026",
+    "summerLabel": "Monday – Saturday",
+    "summerHours": "9:30 am – 5:15 pm (last entry 4:45 pm)",
+    "winterLabel": "Sundays & Holy Days",
+    "winterHours": "2:00 pm – 5:15 pm (last entry 4:45 pm)",
+    "note": "Hours can shift for religious holidays and special services, so treat your ticket's confirmed entry time as the final word."
+  },
+  "location": {
+    "eyebrow": "VISITOR INFO",
+    "title": "Where Is St Mark's Basilica?",
+    "address": "Piazza San Marco, 328, 30124 Venezia VE, Italy",
+    "gps": "45.4345° N, 12.3397° E",
+    "metro": "San Zaccaria and Vallaresso–San Marco",
+    "image": "https://images.unsplash.com/photo-1613808001261-8f302f8aabf6?w=800&q=75&auto=format&fit=crop",
+    "imageAlt": "Piazza San Marco in front of St Mark's Basilica"
+  },
+  "nearby": {
+    "eyebrow": "NEARBY",
+    "title": "Worth Seeing While You're in the Square",
+    "items": [
+      {
+        "title": "Doge's Palace",
+        "body": "Steps from the Basilica and connected by history if not by door — walk the Doge's private chambers, cross the Bridge of Sighs, and see where Venice's rulers actually governed.",
+        "image": "https://images.unsplash.com/photo-1551278744-ff43597bf4c2?w=500&q=75&auto=format&fit=crop"
+      },
+      {
+        "title": "St Mark's Campanile",
+        "body": "The bell tower on the same square has an elevator straight to the top — the widest, most photographed view over Venice's rooftops and lagoon anywhere in the city.",
+        "image": "https://images.unsplash.com/photo-1667135318467-002e96365857?w=500&q=75&auto=format&fit=crop"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "St Mark's Basilica Tickets & Tour FAQs",
+    "items": [
+      {
+        "q": "How do I book St Mark's Basilica tickets?",
+        "a": "Right here on this page — pick a ticket or tour, hit BOOK NOW, and finish checkout with our booking partner. It only takes a couple of minutes, and you'll get an email confirmation with a QR code or voucher within minutes; that's what you show at the entrance."
+      },
+      {
+        "q": "What is the St Mark's Basilica ticket price?",
+        "a": "Walk-up entry at the door is €10–€12, but that still means queuing. Skip-the-line St Mark's Basilica tickets booked online typically run €19–€25, and guided tours start around €30–€40 including a certified guide."
+      },
+      {
+        "q": "Is a St Mark's Basilica guided tour worth it?",
+        "a": "If you want to actually understand what you're looking at — why the mosaics are gold, what the four bronze horses are doing above the entrance, what the Pala d'Oro is — yes. Walk through without context and you'll get nice photos and not much else."
+      },
+      {
+        "q": "What is the dress code for St Mark's Basilica?",
+        "a": "St Mark's Basilica is an active church, and the dress code is enforced at the door: shoulders and knees must be covered for everyone, and hats should come off. Bring a scarf or light layer if you're wearing something sleeveless — staff will turn away visitors who aren't covered up."
+      },
+      {
+        "q": "What are St Mark's Basilica opening hours?",
+        "a": "Monday through Saturday it's open 9:30am–5:15pm (last entry 4:45pm). On Sundays and religious holidays it only opens to sightseers in the afternoon, from about 2:00pm–5:15pm, since mornings are reserved for Mass."
+      },
+      {
+        "q": "How long do I need to visit St Mark's Basilica?",
+        "a": "Budget 30–45 minutes for the main nave and mosaics. Adding the Pala d'Oro, the Treasury, or the Loggia dei Cavalli (bronze horses terrace)? Tack on another 30–45 minutes for those combined."
+      },
+      {
+        "q": "Is St Mark's Basilica worth visiting?",
+        "a": "Yes — it's one of the few places where you can stand under nearly 8,000 square feet of 12th-to-13th-century gold mosaic ceiling, still largely intact. Even a quick 30-minute visit to the main nave is worth working into a Venice trip."
+      },
+      {
+        "q": "Is there a free way to see St Mark's Basilica?",
+        "a": "Yes — entering to pray or attend Mass, through the north-side Porta dei Fiori entrance, doesn't require a ticket. Sightseeing visits during regular hours require a ticket, and the Pala d'Oro, Treasury, and bronze horses terrace are always separate, ticketed add-ons."
+      },
+      {
+        "q": "What is the cancellation policy?",
+        "a": "Most guided tours allow free cancellation up to 24 hours before your scheduled time. Timed skip-the-line entry tickets are usually non-refundable but sometimes changeable — the exact terms show up at checkout before you pay."
+      },
+      {
+        "q": "How do I get to St Mark's Basilica?",
+        "a": "Take the vaporetto (water bus) to San Zaccaria or Vallaresso–San Marco — both stops sit right at the edge of Piazza San Marco, a short walk from the Basilica entrance. It's also fully walkable from the Rialto Bridge area in about 15–20 minutes."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to Step Inside St Mark's Basilica?",
+    "subtitle": "Lock in your timed entry now — slots tighten fast in peak season, and Doge's Palace combo tickets sell out even quicker.",
+    "ctaText": "Book St Mark's Basilica Tour Now →",
+    "backgroundImage": "https://images.unsplash.com/photo-1628106881749-88bf2fb79103?w=1400&q=75&auto=format&fit=crop"
+  }
+}
