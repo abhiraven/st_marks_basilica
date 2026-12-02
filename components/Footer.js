@@ -13,7 +13,7 @@ export default function Footer({ content }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3 text-sm">
         <div>
           <div className="font-display text-lg text-white font-bold mb-3">{about.heading}</div>
-          <p className="text-white/60">{about.text}</p>
+          <p className="text-white/75">{about.text}</p>
         </div>
         {columns.map((column, idx) => (
           <div key={idx}>
@@ -30,7 +30,7 @@ export default function Footer({ content }) {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-xs text-white/50">
+      <div className="border-t border-white/10 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-xs text-white/75">
         <span>© {new Date().getFullYear()} {copyright}</span>
         <Link href="/privacy-policy" className="hover:text-basilica-copper underline underline-offset-2">
           Privacy Policy

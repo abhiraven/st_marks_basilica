@@ -1,3 +1,5 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml, SITE_URL, SITE_NAME } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Eyebrow from "@/components/Eyebrow";
 import { getPrivacyContent } from "@/lib/privacy-content";
 
@@ -9,7 +11,7 @@ export async function generateMetadata() {
   return {
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: "/privacy-policy" },
+    alternates: pageAlternates("/privacy-policy"),
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -24,7 +26,7 @@ export default async function PrivacyPolicyPage() {
         <h1 className="mt-4 font-display text-4xl font-bold text-basilica-marbleBlack">{hero.title}</h1>
         <p className="mt-2 text-basilica-marbleBlack/70">{hero.subtitle}</p>
         {effectiveDate && (
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-basilica-marbleBlack/40">
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-basilica-marbleBlack/75">
             Effective Date: {effectiveDate}
           </p>
         )}

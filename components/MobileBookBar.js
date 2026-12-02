@@ -1,5 +1,7 @@
 "use client";
 
+import AffiliateLink from "@/components/AffiliateLink";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -53,20 +55,20 @@ export default function MobileBookBar({ tour }) {
           </div>
           <Link
             href="/#tours"
-            className="mt-0.5 inline-block text-[11px] font-semibold text-basilica-marbleBlack/50 underline underline-offset-2"
+            className="mt-0.5 inline-block text-[11px] font-semibold text-basilica-marbleBlack/75 underline underline-offset-2"
           >
             More options
           </Link>
         </div>
 
-        <a
+        <AffiliateLink
           href={normalizeExternalUrl(tour.url)}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
+          placement="sticky-bar"
+          product={tour.id}
           className="shrink-0 rounded-full bg-basilica-bronzeDark px-5 py-3 text-sm font-bold text-white shadow-lg hover:bg-basilica-bronzeDark/90 transition"
         >
           Book Now
-        </a>
+        </AffiliateLink>
       </div>
     </div>
   );

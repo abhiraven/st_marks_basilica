@@ -1,3 +1,5 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml, SITE_URL, SITE_NAME } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 import { sql, ensureSchema } from "@/lib/db";
@@ -15,7 +17,7 @@ export const metadata = {
   title: "St Mark's Basilica Blog | Ticket Price, Guided Tours & Visitor Guides",
   description:
     "The current St Mark's Basilica ticket price, whether a St Mark's Basilica guided tour is worth booking, when to go to skip the crowds, and whether the Pala d'Oro is worth the extra stop — written by people who've actually gone.",
-  alternates: { canonical: "/blog" },
+  alternates: pageAlternates("/blog"),
 };
 
 async function getPosts() {
@@ -47,6 +49,7 @@ export default async function BlogIndexPage() {
 
   return (
     <div className="bg-white">
+    <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])} />
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12">
       <Eyebrow>BLOG</Eyebrow>
       <h1 className="mt-3 font-display text-4xl font-bold text-basilica-marbleBlack">St Mark's Basilica Blog</h1>
@@ -55,7 +58,7 @@ export default async function BlogIndexPage() {
         access is worth adding, and what's actually worth booking — no fluff.
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-basilica-marbleBlack/60">
+      <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-basilica-marbleBlack/75">
         <span><strong className="text-basilica-marbleBlack">{posts.length}</strong> visitor guides</span>
         <span><strong className="text-basilica-marbleBlack">{categories.length}</strong> categories</span>
         <span>Fact-checked and updated for <strong className="text-basilica-marbleBlack">2026</strong></span>
@@ -63,7 +66,7 @@ export default async function BlogIndexPage() {
 
       <div className="mt-6 grid gap-6 lg:gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
         {posts.length === 0 ? (
-          <p className="text-basilica-marbleBlack/60">No posts published yet.</p>
+          <p className="text-basilica-marbleBlack/75">No posts published yet.</p>
         ) : (
           <div className="flex flex-col gap-8 sm:gap-10">
             {featuredPost && (
@@ -93,7 +96,7 @@ export default async function BlogIndexPage() {
                   <p className="mt-2 text-sm sm:text-base text-basilica-marbleBlack/70 leading-relaxed line-clamp-2">
                     {featuredPost.excerpt}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-basilica-marbleBlack/50">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-basilica-marbleBlack/75">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-6 w-6 rounded-full bg-basilica-marbleDark/15 flex items-center justify-center text-[11px] font-bold text-basilica-marbleBlack">
                         SM
@@ -201,7 +204,7 @@ export default async function BlogIndexPage() {
                 {posts.slice(0, 5).map((post, i) => (
                   <li key={post.slug}>
                     <Link href={`/blog/${post.slug}`} className="flex gap-3 text-basilica-marbleBlack/70 hover:text-basilica-bronze">
-                      <span className="font-display font-bold text-basilica-marbleDark/40">0{i + 1}</span>
+                      <span className="font-display font-bold text-basilica-marbleDark/75">0{i + 1}</span>
                       <span>{post.title}</span>
                     </Link>
                   </li>

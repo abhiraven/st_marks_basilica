@@ -1,3 +1,7 @@
+import SmartImage from "@/components/SmartImage";
+import AffiliateLink from "@/components/AffiliateLink";
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml, SITE_URL, SITE_NAME } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 import TourCard from "@/components/TourCard";
@@ -18,7 +22,7 @@ async function getLatestPosts() {
     await ensureSchema();
     return await sql`
       SELECT title, slug, excerpt, cover_color, cover_image, cover_image_alt, created_at
-      FROM posts WHERE published = 1 ORDER BY created_at DESC LIMIT 3
+      FROM posts WHERE published = 1 ORDER BY created_at DESC LIMIT 6
     `;
   } catch {
     return [];
@@ -39,11 +43,8 @@ export async function generateMetadata() {
   return {
     title: seo?.title,
     description: seo?.description,
-    alternates: { canonical: "/" },
-    openGraph: {
-      title: seo?.title,
-      description: seo?.description,
-    },
+    alternates: { ...pageAlternates("/"), languages: { en: "/", es: "/es", "x-default": "/" } },
+    ...buildSocialMeta({ title: seo?.title, description: seo?.description, path: "/" }),
     robots: seo?.noIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
@@ -66,17 +67,31 @@ export default async function HomePage() {
   const { hero, trustBar, toursSection, combosSection, ticketPrices, benefits, highlights, bestTime, hours, location, nearby, faq, finalCta, tours } = content;
   const latestPosts = await getLatestPosts();
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: (faq?.items || [])
+      .filter((i) => i?.q && i?.a)
+      .map((i) => ({ "@type": "Question", name: stripHtml(i.q), acceptedAnswer: { "@type": "Answer", text: stripHtml(i.a) } })),
+  };
+  const attractionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "St Mark's Basilica",
+    description: "The cathedral of Venice on Piazza San Marco, known for its gold mosaics and the Pala d'Oro.",
+    sameAs: ["https://en.wikipedia.org/wiki/St_Mark%27s_Basilica"],
+    address: { "@type": "PostalAddress", addressLocality: "Venice", addressCountry: "IT" },
+  };
+
   return (
     <>
+      <JsonLd data={attractionJsonLd} />
+      {faqJsonLd.mainEntity.length > 0 && <JsonLd data={faqJsonLd} />}
       {/* HERO */}
       <section className="relative overflow-hidden bg-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-25"
-          style={{
-            backgroundImage: `url(${hero.backgroundImage})`,
-          }}
-          aria-hidden="true"
-        />
+        <div className="absolute inset-0 hidden sm:block opacity-25" aria-hidden="true">
+          <SmartImage src={hero.backgroundImage} alt="" fill priority sizes="(min-width: 640px) 100vw, 1px" quality={45} className="object-cover object-center" />
+        </div>
         {/* Below lg the right-hand image collage sits underneath the text
             instead of beside it, so the left-to-right fade used on desktop
             would otherwise leave the raw background photo bleeding through
@@ -129,7 +144,7 @@ export default async function HomePage() {
                   <Icon name={item.icon} className="h-8 w-8 shrink-0 text-basilica-bronze" />
                   <div>
                     <div className="text-sm font-semibold text-basilica-marbleBlack">{item.title}</div>
-                    <div className="text-xs text-basilica-marbleBlack/60">{item.body}</div>
+                    <div className="text-xs text-basilica-marbleBlack/75">{item.body}</div>
                   </div>
                 </div>
               ))}
@@ -157,7 +172,7 @@ export default async function HomePage() {
                 ))}
               </span>
               <span className="font-bold text-basilica-marbleBlack">{hero.ratingValue}</span>
-              <span className="text-sm text-basilica-marbleBlack/60">{hero.ratingText}</span>
+              <span className="text-sm text-basilica-marbleBlack/75">{hero.ratingText}</span>
             </div>
           </div>
 
@@ -213,7 +228,7 @@ export default async function HomePage() {
               <Icon name={item.icon} className="h-8 w-8 shrink-0 text-basilica-bronze" />
               <div>
                 <div className="text-sm font-semibold text-basilica-marbleBlack">{item.title}</div>
-                <div className="text-xs text-basilica-marbleBlack/60">{item.body}</div>
+                <div className="text-xs text-basilica-marbleBlack/75">{item.body}</div>
               </div>
             </div>
           ))}
@@ -257,14 +272,14 @@ export default async function HomePage() {
                 <div className="p-6 flex flex-1 flex-col">
                   <h3 className="font-display font-bold text-basilica-marbleBlack">{c.title}</h3>
                   <p className="mt-2 text-sm text-basilica-marbleBlack/70 flex-1">{c.description}</p>
-                  <a
+                  <AffiliateLink
                     href={normalizeExternalUrl(c.url)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
+                    placement="combo-card"
+                    product={c.title}
                     className="mt-4 inline-flex w-fit items-center rounded-full bg-basilica-marbleDark px-5 py-2 text-sm font-bold text-white hover:bg-basilica-marbleBlack transition"
                   >
                     BUY NOW
-                  </a>
+                  </AffiliateLink>
                 </div>
               </div>
             ))}
@@ -340,7 +355,7 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-xs text-basilica-marbleBlack/50">{highlights.footnote}</p>
+        <p className="mt-4 text-xs text-basilica-marbleBlack/75">{highlights.footnote}</p>
       </section>
 
       {/* BEST TIME TO VISIT + HOURS */}
@@ -366,7 +381,7 @@ export default async function HomePage() {
               </tr>
             </tbody>
           </table>
-          <p className="mt-2 text-xs text-basilica-marbleBlack/50">{hours.note}</p>
+          <p className="mt-2 text-xs text-basilica-marbleBlack/75">{hours.note}</p>
         </div>
       </section>
 
@@ -455,7 +470,7 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="text-xs text-basilica-marbleBlack/50">
+                    <div className="text-xs text-basilica-marbleBlack/75">
                       {new Date(post.created_at).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "long",

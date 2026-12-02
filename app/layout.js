@@ -1,3 +1,6 @@
+import ConsentBanner from "@/components/ConsentBanner";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, SITE_NAME, buildSocialMeta, pageAlternates } from "@/lib/seo";
 import "./globals.css";
 import Script from "next/script";
 import { Playfair_Display } from "next/font/google";
@@ -16,17 +19,15 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const TITLE = "St Mark's Basilica Tickets Venice 2026 | Skip the Line & Guided Tours";
+const DESCRIPTION = "Book St Mark's Basilica tickets online — skip-the-line entry, guided tours, and Doge's Palace combo passes for St Mark's Basilica in Venice. Compare prices, check opening hours, and reserve your timed entry in minutes.";
+
 export const metadata = {
-  metadataBase: new URL("https://www.stmarksbasilicaentry.com"),
-  title: "St Mark's Basilica Tickets Venice 2026 | Skip the Line & Guided Tours",
-  description:
-    "Book St Mark's Basilica tickets online — skip-the-line entry, guided tours, and Doge's Palace combo passes for St Mark's Basilica in Venice. Compare prices, check opening hours, and reserve your timed entry in minutes.",
-  openGraph: {
-    title: "St Mark's Basilica Tickets Venice 2026 | Skip the Line & Guided Tours",
-    description:
-      "Book St Mark's Basilica tickets online — skip-the-line entry, guided tours, and Doge's Palace combo passes for St Mark's Basilica in Venice. Compare prices, check opening hours, and reserve your timed entry in minutes.",
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  ...buildSocialMeta({ title: TITLE, description: DESCRIPTION, path: "/" }),
+  alternates: pageAlternates("/"),
 };
 
 // Root layout is a server component, so the navbar/footer content saved in
@@ -42,12 +43,19 @@ export const metadata = {
 // Setting it once here at the root covers every current and future page,
 // instead of relying on each one to remember to add it individually.
 
+
+const SITE_SCHEMA = [
+  { "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/og-default.jpg`, description: "Independent guide to St Mark's Basilica tickets and tours in Venice. Not the official basilica site." },
+  { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#organization` } },
+];
+
 export default async function RootLayout({ children }) {
   const siteChrome = await getSiteChromeContent();
 
   return (
     <html lang="en" className={playfair.variable}>
       <body className="bg-basilica-marble text-basilica-marbleBlack antialiased">
+        <JsonLd data={SITE_SCHEMA} />
         {/* Google tag (gtag.js) — loaded in the root layout (not just the
             homepage) so Analytics tracks navigation across the whole site.
             next/script with "afterInteractive" is the Next.js-recommended
@@ -59,11 +67,14 @@ export default async function RootLayout({ children }) {
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+              var __c = null; try { __c = localStorage.getItem('analytics-consent'); } catch (e) {}
+              gtag('consent', 'default', { analytics_storage: __c === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
             gtag('js', new Date());
             gtag('config', 'G-VRV0JVJK1B');
           `}
         </Script>
         <SiteChrome siteChrome={siteChrome}>{children}</SiteChrome>
+        <ConsentBanner />
       </body>
     </html>
   );

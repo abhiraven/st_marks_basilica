@@ -17,13 +17,13 @@ export default function BlogExplorer({ posts }) {
     <div>
       <div className="flex items-center justify-between">
         <h2 className="font-display text-lg font-bold text-basilica-marbleBlack">All Articles</h2>
-        <span className="text-xs text-basilica-marbleBlack/50">
+        <span className="text-xs text-basilica-marbleBlack/75">
           {posts.length} {posts.length === 1 ? "article" : "articles"}
         </span>
       </div>
 
       {posts.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-basilica-marbleDark/25 p-8 text-center text-sm text-basilica-marbleBlack/60">
+        <p className="mt-6 rounded-2xl border border-dashed border-basilica-marbleDark/25 p-8 text-center text-sm text-basilica-marbleBlack/75">
           No articles published yet.
         </p>
       ) : (
@@ -47,7 +47,7 @@ export default function BlogExplorer({ posts }) {
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <div className="text-xs text-basilica-marbleBlack/50">{formatDate(post.created_at)}</div>
+                <div className="text-xs text-basilica-marbleBlack/75">{formatDate(post.created_at)}</div>
                 <h3 className="mt-1 font-display text-base font-bold text-basilica-marbleBlack leading-snug">
                   {post.title}
                 </h3>

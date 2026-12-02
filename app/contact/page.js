@@ -1,3 +1,5 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml, SITE_URL, SITE_NAME } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Eyebrow from "@/components/Eyebrow";
 import Icon from "@/components/Icon";
@@ -12,7 +14,7 @@ export async function generateMetadata() {
   return {
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: "/contact" },
+    alternates: pageAlternates("/contact"),
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

@@ -1,3 +1,4 @@
+import AffiliateLink from "@/components/AffiliateLink";
 import Image from "next/image";
 import { img } from "@/lib/images";
 import { normalizeExternalUrl } from "@/lib/url";
@@ -36,7 +37,7 @@ export default function TourCard({ tour, highlighted = false }) {
             <Icon name="star" filled className="h-3.5 w-3.5 text-basilica-copper" />
             {tour.rating}
             {tour.reviews ? (
-              <span className="font-medium text-basilica-marbleBlack/50">
+              <span className="font-medium text-basilica-marbleBlack/75">
                 ({Number(tour.reviews).toLocaleString()})
               </span>
             ) : null}
@@ -50,7 +51,7 @@ export default function TourCard({ tour, highlighted = false }) {
         </h3>
 
         {tour.description && (
-          <p className="mt-2 text-sm text-basilica-marbleBlack/60 line-clamp-2">{tour.description}</p>
+          <p className="mt-2 text-sm text-basilica-marbleBlack/75 line-clamp-2">{tour.description}</p>
         )}
 
         <ul className="mt-3 space-y-1.5 text-sm text-basilica-marbleBlack/80">
@@ -63,7 +64,7 @@ export default function TourCard({ tour, highlighted = false }) {
         </ul>
 
         {tour.duration && (
-          <div className="mt-4 flex items-center gap-1.5 text-sm text-basilica-marbleBlack/60">
+          <div className="mt-4 flex items-center gap-1.5 text-sm text-basilica-marbleBlack/75">
             <Icon name="clock" className="h-4 w-4 shrink-0" />
             <span>Duration: {tour.duration}</span>
           </div>
@@ -71,20 +72,20 @@ export default function TourCard({ tour, highlighted = false }) {
 
         <div className="mt-auto border-t border-basilica-marbleDark/15 pt-4 flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-basilica-marbleBlack/50">From</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-basilica-marbleBlack/75">From</div>
             <div className="flex items-baseline gap-1">
               <span className="font-display text-2xl font-bold text-basilica-marbleBlack">{tour.price}</span>
-              <span className="text-xs text-basilica-marbleBlack/50">/person</span>
+              <span className="text-xs text-basilica-marbleBlack/75">/person</span>
             </div>
           </div>
-          <a
+          <AffiliateLink
             href={normalizeExternalUrl(tour.url)}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            placement="tour-card"
+            product={tour.id}
             className="inline-flex items-center rounded-lg bg-basilica-bronze px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-basilica-bronzeDark transition"
           >
             BOOK NOW
-          </a>
+          </AffiliateLink>
         </div>
       </div>
     </div>

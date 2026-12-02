@@ -22,6 +22,7 @@ export const revalidate = 86400; // admin saves purge instantly; this is only a 
 // index it).
 const STATIC_PAGES = [
   { path: "/", getContent: getHomeContent, priority: 1.0, changeFrequency: "weekly" },
+  { path: "/es", getContent: getHomeContent, priority: 0.8, changeFrequency: "weekly" },
   { path: "/about", getContent: getAboutContent, priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", getContent: getContactContent, priority: 0.5, changeFrequency: "yearly" },
   { path: "/privacy-policy", getContent: getPrivacyContent, priority: 0.3, changeFrequency: "yearly" },
