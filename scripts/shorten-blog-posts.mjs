@@ -17,6 +17,8 @@ import { neon } from "@neondatabase/serverless";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const APPLY = process.argv.includes("--apply");
+// Long cornerstone guides are meant to be long: never shorten them.
+const KEEP_LONG = /(visitor-guide|river-cruise-guide|danube-cruise-guide|boat-tour-guide|dinner-cruise-guide)$/;
 const MIN_WORDS = 900; // posts shorter than this are left alone
 const TARGET_WORDS = 950; // if the first pass is still longer, a tighter pass runs
 // Posts about a different attraction pull the site off-topic; they are unpublished (not deleted).
@@ -134,6 +136,7 @@ const updates = [];
 const offTopic = OFF_TOPIC ? posts.filter((p) => OFF_TOPIC.test(`${p.slug} ${p.seo_title || ""}`)) : [];
 for (const p of offTopic) console.log(`${p.slug}: OFF-TOPIC -> unpublish (stays in Admin as a draft)`);
 for (const p of posts) {
+  if (KEEP_LONG.test(p.slug)) { console.log(`${p.slug}: cornerstone guide (kept long)`); continue; }
   if (offTopic.includes(p)) continue;
   const before = words(p.content);
   const next = { content: p.content, seo_title: p.seo_title, meta_description: p.meta_description };
